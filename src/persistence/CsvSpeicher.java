@@ -18,7 +18,7 @@ public class CsvSpeicher
         List<String> zeilen = Files.readAllLines(Path.of(KATALOG_DATEI));
         ArrayList<Komponente> komponenten = new ArrayList<>();
 
-        for (int i = 0; i < zeilen.size(); i++) 
+        for (int i = 1; i < zeilen.size(); i++) 
         {
             
             String[] teile = zeilen.get(i).split(";");
