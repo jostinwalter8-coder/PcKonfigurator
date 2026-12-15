@@ -21,7 +21,7 @@ public class CsvSpeicher
         for (int i = 1; i < zeilen.size(); i++) 
         {
             
-            String[] teile = zeilen.get(i).split(";");
+            String[] teile = zeilen.get(i).split(";", -1);
             komponenten.add(new Komponente(teile[0], teile[1], teile[2], Double.parseDouble(teile[3]), teile[4], teile[5]));
         }
         return new Katalog(komponenten);
