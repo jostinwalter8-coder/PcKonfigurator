@@ -1,0 +1,11 @@
+id;typ;name;preis_eur;sockel;ram_typ;leistung_w
+CPU1;CPU;Prozessor A;180;AM5;;95
+CPU2;CPU;Prozessor B;140;LGA1700;;65
+MB1;MAINBOARD;Board AM5;150;AM5;DDR5;0
+MB2;MAINBOARD;Board Intel;120;LGA1700;DDR4;0
+RAM1;RAM;16 GB DDR5;65;;DDR5;0
+RAM2;RAM;16 GB DDR4;45;;DDR4;0
+GPU1;GPU;Grafikkarte Mittelklasse;280;;;160
+SSD1;SSD;1 TB SSD;75;;;
+PSU1;NETZTEIL;Netzteil 450 W;65;;;450
+PSU2;NETZTEIL;Netzteil 650 W;95;;;650
