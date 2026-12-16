@@ -5,11 +5,11 @@ public class Komponente
 	private String _id;
 	private String _typ; // CPU , Mainboard , RAM , GPU , SSD , Netzteil
 	private String _name;
-	private Double _preis;
+	private double _preis;
 	private String _sockel; // CPU , Mainboard
 	private String _ramTyp; // Mainboard , RAM
 	
-	public Komponente(String _id, String _typ, String _name, Double _preis, String _sockel, String _ramTyp) 
+	public Komponente(String _id, String _typ, String _name, double _preis, String _sockel, String _ramTyp) 
 	{
 this._id = _id;
 this._typ = _typ;
@@ -33,7 +33,7 @@ this._ramTyp = _ramTyp;
 	{
 		return _name;
 	}
-	public Double getPreis()
+	public double getPreis()
 	{
 		return _preis;
 	}
@@ -41,7 +41,7 @@ this._ramTyp = _ramTyp;
 	{
 		return _sockel;
 	}
-	public String getrRamTyp()
+	public String getRamTyp()
 	{
 		return _ramTyp;
 	}
