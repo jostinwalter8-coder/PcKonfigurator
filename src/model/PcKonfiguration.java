@@ -6,7 +6,8 @@ import java.util.ArrayList;
  * Builder-Pattern, Rolle "Produkt": der fertige PC.
  * Der Konstruktor hat kein "public". Deshalb kann nur der Builder (im selben Package) einen PC erzeugen.
  */
-public class PcKonfiguration {
+public class PcKonfiguration 
+{
 
     private String name;
     private Komponente cpu;
@@ -16,8 +17,8 @@ public class PcKonfiguration {
     private Komponente speicher;
     private Komponente netzteil;
 
-    PcKonfiguration(String name, Komponente cpu, Komponente mainboard, Komponente ram,
-                    Komponente gpu, Komponente speicher, Komponente netzteil) {
+    PcKonfiguration(String name, Komponente cpu, Komponente mainboard, Komponente ram, Komponente gpu, Komponente speicher, Komponente netzteil) 
+    {
         this.name = name;
         this.cpu = cpu;
         this.mainboard = mainboard;
@@ -28,12 +29,14 @@ public class PcKonfiguration {
     }
 
     /** Alle eingebauten Teile in einer Liste (ohne GPU, wenn keine gewählt wurde). */
-    public ArrayList<Komponente> getKomponenten() {
+    public ArrayList<Komponente> getKomponenten() 
+    {
         ArrayList<Komponente> liste = new ArrayList<>();
         liste.add(cpu);
         liste.add(mainboard);
         liste.add(ram);
-        if (gpu != null) {
+        if (gpu != null) 
+        {
             liste.add(gpu);
         }
         liste.add(speicher);
@@ -41,39 +44,48 @@ public class PcKonfiguration {
         return liste;
     }
 
-    public double getGesamtpreis() {
+    public double getGesamtpreis() 
+    {
         double summe = 0;
-        for (Komponente k : getKomponenten()) {
+        for (Komponente k : getKomponenten()) 
+        {
             summe = summe + k.getPreis();
         }
         return summe;
     }
 
-    public String getName() {
+    public String getName() 
+    {
         return name;
     }
 
-    public Komponente getCpu() {
+    public Komponente getCpu() 
+    {
         return cpu;
     }
 
-    public Komponente getMainboard() {
+    public Komponente getMainboard() 
+    {
         return mainboard;
     }
 
-    public Komponente getRam() {
+    public Komponente getRam() 
+    {
         return ram;
     }
 
-    public Komponente getGpu() {
+    public Komponente getGpu() 
+    {
         return gpu;
     }
 
-    public Komponente getSpeicher() {
+    public Komponente getSpeicher() 
+    {
         return speicher;
     }
 
-    public Komponente getNetzteil() {
+    public Komponente getNetzteil() 
+   {
         return netzteil;
     }
 }

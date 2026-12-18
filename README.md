@@ -37,7 +37,7 @@ Die Datei `data/konfigurationen.csv` entsteht beim ersten Speichern (Anzeige in 
 | Speichern und laden | erledigt | `CsvSpeicher` |
 | Zwei vordefinierte Konfigurationen | erledigt | `PcDirector` (Büro-PC, Gaming-PC) |
 | Optional: Leistungsaufnahme und Netzteilreserve | offen | |
-| Optional: JUnit-Tests | offen | |
+| Optional: JUnit-Tests | erledigt | Ordner `test` (13 Tests) |
 
 ## Architektur (MVC)
 
@@ -82,10 +82,29 @@ CSV, weil der Katalog schon als CSV vorliegt und Java dafür keine Zusatzbibliot
 
 Gespeichert werden nur die IDs. Beim Laden wird jeder PC wieder mit dem Builder gebaut und geprüft.
 
+## Tests (JUnit 5)
+
+Die Tests liegen im Ordner `test`, getrennt vom Programmcode in `src`.
+Starten: Rechtsklick auf den Ordner `test` > **Run As > JUnit Test**.
+
+| Testklasse | Was wird geprüft |
+|---|---|
+| `model.PcBuilderTest` | passender PC wird gebaut, Preis stimmt, PC ohne Grafikkarte erlaubt, falscher Sockel, falscher RAM-Typ, fehlende Teile, leerer Name und `;` im Namen werfen einen Fehler |
+| `model.KatalogTest` | Suche nach Typ und nach ID, unbekannte ID wirft einen Fehler |
+| `persistence.CsvSpeicherTest` | Katalog wird aus der CSV geladen, gespeicherter PC wird wieder richtig geladen |
+
+`CsvSpeicherTest` benutzt die echte Datei `data/konfigurationen.csv`. Sie wird vor jedem Test
+gesichert und danach wiederhergestellt, gespeicherte PCs gehen also nicht verloren.
+
 ## UML-Klassendiagramm
 
-- Erste Version (Entwurf): [doc/uml_entwurf.md](doc/uml_entwurf.md)
-- Finale Version: [doc/uml_final.md](doc/uml_final.md)
+### Erste Version (Entwurf)
+
+![UML-Entwurf](doc/uml_entwurf.png)
+
+### Finale Version
+
+![UML final](doc/uml_final.png)
 
 **Änderungen vom Entwurf zum finalen Stand:**
 - Das geplante Interface `IPcBuilder` ist weggefallen. Es gibt nur einen Builder, ein Interface
